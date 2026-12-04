@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>فهرس المكتبة - عرض فقط</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">
+          نسخة للعرض فقط
+          <span class="db-badge" id="dbStatus">جارٍ تحميل البيانات...</span>
+        </p>
+        <h1>فهرس المكتبة</h1>
+        <p class="hero-copy">
+          تصفح الكتب الموجودة في المكتبة. هذه النسخة لا تسمح بالإضافة أو التعديل أو الحذف أو الإعارة.
+        </p>
+        <p class="muted-text" id="exportedAt"></p>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>إجمالي الكتب</span>
+        <strong id="totalBooksStat">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>النسخ المتاحة</span>
+        <strong id="availableBooksStat">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>التصنيفات</span>
+        <strong id="categoriesStat">0</strong>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>الكتب</h2>
+          <p>ابحث بالعنوان أو المؤلف أو التصنيف أو رقم الكتاب.</p>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="bookSearchInput" placeholder="ابحث في فهرس الكتب...">
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>رقم الكتاب</th>
+              <th>العنوان</th>
+              <th>المؤلف</th>
+              <th>التصنيف</th>
+              <th>النسخ</th>
+              <th>المتاح</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody"></tbody>
+        </table>
+        <p class="empty-state hidden" id="booksEmptyState">لا توجد كتب مطابقة للبحث الحالي.</p>
+        <div class="pager" id="booksPager">
+          <button class="action-btn" type="button" data-page-action="prev">السابق</button>
+          <span class="pager-info" id="booksPageInfo"></span>
+          <button class="action-btn" type="button" data-page-action="next">التالي</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="load-error hidden" id="loadError"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
